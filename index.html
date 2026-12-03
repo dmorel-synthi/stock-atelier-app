@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C00000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Stock atelier — Sinthylène</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root{--rouge:#C00000;--rouge-vif:#FF0000;--rouge-accent:#C8102E;--gris:#D9D9D9;--gris-clair:#F2F2F2;--gris-moyen:#808080;--texte:#1f1f1f;--texte2:#595959;--sombre:#3B3B3B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:var(--texte);font-family:Aptos,"Segoe UI",Calibri,Arial,system-ui,sans-serif;font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+.bandeau{height:8px;background:var(--gris)}.bandeau2{height:4px;background:var(--rouge-vif)}
+header.barre{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--gris);position:sticky;top:0;background:#fff;z-index:5}
+header.barre .retour{border:0;background:none;width:44px;height:44px;margin-left:-8px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+header.barre .retour:hover{background:var(--gris-clair)}
+header.barre h1{font-size:19px;margin:0;color:var(--rouge);font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.barre img{height:26px}
+.puce-u{font-size:13px;color:var(--texte2);border:1px solid var(--gris);border-radius:20px;padding:4px 10px;cursor:pointer;white-space:nowrap;background:#fff}
+main{max-width:820px;margin:0 auto;padding:14px 14px 90px}
+.demo{background:#FFF7CC;border-bottom:1px solid #E6D77A;font-size:13px;text-align:center;padding:5px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:700px){.grille{grid-template-columns:repeat(3,1fr)}}
+.gros{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:118px;border:2px solid var(--gris);border-radius:16px;background:#fff;cursor:pointer;font-size:18px;font-weight:600;padding:10px;text-align:center}
+.gros svg{width:38px;height:38px;color:var(--rouge)}
+.gros.principal{background:var(--rouge);border-color:var(--rouge);color:#fff}.gros.principal svg{color:#fff}
+.gros:active{transform:scale(.98)}
+.gros small{font-weight:400;font-size:13px;opacity:.8}
+.etat{margin-top:18px;font-size:13px;color:var(--texte2);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lien{background:none;border:0;color:var(--rouge);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:14px}
+.champ-recherche{display:flex;gap:8px;position:sticky;top:61px;background:#fff;padding:4px 0 10px;z-index:4}
+.champ-recherche input{flex:1;height:54px;border:2px solid var(--gris);border-radius:12px;padding:0 14px;font-size:19px;min-width:0}
+.champ-recherche input:focus,.form input:focus,.form textarea:focus{outline:none;border-color:var(--rouge)}
+.btn-scan{width:64px;height:54px;border-radius:12px;border:0;background:var(--rouge);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.btn-scan svg{width:30px;height:30px}
+.aide{font-size:13px;color:var(--texte2);margin:4px 2px 10px}
+.carte{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--gris);border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.carte:hover{background:var(--gris-clair)}
+.carte .code{font-weight:700;font-size:15px}
+.carte .des{font-size:16px;margin:2px 0}
+.carte .four{font-size:13px;color:var(--texte2)}
+.carte .qte{text-align:right;white-space:nowrap;font-weight:700;font-size:17px}
+.carte .qte small{display:block;font-weight:400;font-size:12px;color:var(--texte2)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--gris);color:var(--texte);vertical-align:middle}
+.badge.rouge{background:var(--rouge);color:#fff}.badge.contour{background:#fff;border:1px solid var(--gris-moyen)}
+.fiche{border:1px solid var(--gris);border-radius:14px;padding:14px;margin-bottom:14px}
+.fiche .code{font-weight:700;color:var(--texte2);font-size:14px}
+.fiche h2{font-size:20px;margin:2px 0 8px}
+.fiche .infos{font-size:14px;color:var(--texte2);display:flex;flex-wrap:wrap;gap:4px 16px}
+.chiffre{font-size:34px;font-weight:700;color:var(--rouge-accent);line-height:1.1;margin-top:10px}
+.chiffre small{font-size:16px;color:var(--texte2);font-weight:400}
+.onglets{display:flex;border:2px solid var(--gris);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.onglets button{flex:1;border:0;background:#fff;padding:12px 6px;font-weight:600;cursor:pointer;font-size:15px}
+.onglets button+button{border-left:2px solid var(--gris)}
+.onglets button.actif{background:var(--sombre);color:#fff}
+.onglets.nature button.actif.rebut{background:var(--rouge)}
+.form label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+.form input,.form textarea,.form select{width:100%;height:52px;border:2px solid var(--gris);border-radius:12px;padding:0 14px;font-size:18px;background:#fff}
+.form textarea{height:80px;padding:10px 14px;font-size:16px}
+.qte-ligne{display:flex;align-items:center;gap:8px}
+.qte-ligne input{font-size:26px;font-weight:700;height:62px;text-align:right}
+.qte-ligne .unite{font-size:20px;font-weight:600;min-width:42px;color:var(--texte2)}
+.stepper{display:flex;align-items:center;gap:8px}.stepper button{width:62px;height:62px;border-radius:12px;border:2px solid var(--gris);background:#fff;font-size:28px;cursor:pointer;flex:none}
+.calcul{background:var(--gris-clair);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:10px}
+.calcul b{font-size:18px}
+.avert{border-left:4px solid var(--rouge);background:#FCEDED;padding:9px 12px;border-radius:6px;font-size:14px;margin-top:10px}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;height:58px;border-radius:12px;border:2px solid var(--sombre);background:#fff;font-weight:700;font-size:17px;cursor:pointer;padding:0 14px}
+.btn.principal{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.btn.sombre{background:var(--sombre);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.petit{height:44px;min-width:0;flex:none;font-size:14px;font-weight:600}
+.mvt{border:1px solid var(--gris);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.mvt .tete{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--texte2)}
+.mvt .lignes{margin:6px 0 0;padding:0;list-style:none;font-size:15px}
+.mvt .lignes li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}.mvt .lignes li>b{white-space:nowrap}
+@media(max-width:520px){header.barre img.logo-sec{display:none}}
+.mvt.annule{opacity:.55}.mvt.annule .lignes{text-decoration:line-through}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filtres button,.filtres select{height:40px;border-radius:20px;border:1px solid var(--gris-moyen);background:#fff;padding:0 14px;font-size:14px;cursor:pointer}
+.filtres button.actif{background:var(--sombre);color:#fff;border-color:var(--sombre)}
+.filtres input{height:40px;border-radius:20px;border:1px solid var(--gris-moyen);padding:0 14px;font-size:14px;flex:1;min-width:140px}
+.vide{text-align:center;color:var(--texte2);padding:30px 10px}
+.ok-grand{text-align:center;padding:26px 10px 10px}
+.ok-grand .rond{width:86px;height:86px;border-radius:50%;background:var(--sombre);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.ok-grand .rond svg{width:48px;height:48px}
+.ok-grand h2{margin:0 0 6px}
+.liste-u{display:grid;gap:10px}
+.liste-u button{height:64px;border-radius:14px;border:2px solid var(--gris);background:#fff;font-size:19px;font-weight:600;cursor:pointer;text-align:left;padding:0 18px;display:flex;justify-content:space-between;align-items:center}
+.liste-u button.choisi{border-color:var(--rouge)}
+.panier-flottant{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));background:var(--sombre);color:#fff;border:0;border-radius:30px;height:54px;padding:0 22px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;z-index:8}
+.panier-flottant svg{width:24px;height:24px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--sombre);color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;z-index:30;max-width:92vw;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.voile{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.modale{background:#fff;border-radius:16px;padding:18px;max-width:440px;width:100%}
+.modale h3{margin:0 0 8px;color:var(--rouge)}
+.scan-voile{position:fixed;inset:0;background:#000;z-index:25;display:flex;flex-direction:column}
+.scan-voile #lecteur{flex:1;width:100%;overflow:hidden}
+.scan-voile #lecteur video{object-fit:cover}
+.scan-bas{background:#fff;padding:12px;display:flex;gap:8px}
+.scan-bas input{flex:1;height:50px;border:2px solid var(--gris);border-radius:12px;padding:0 12px;font-size:18px;min-width:0}
+.section-t{font-size:13px;font-weight:700;text-transform:uppercase;color:var(--rouge);letter-spacing:.03em;border-bottom:2px solid var(--rouge-accent);padding-bottom:4px;margin:22px 0 10px}
+code.k{background:var(--gris-clair);padding:2px 6px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="bandeau"></div><div class="bandeau2"></div>
+<div id="bandeau-demo"></div>
+<header class="barre" id="barre"></header>
+<main id="app"></main>
+<div id="flottant"></div>
+<script>
+"use strict";
+/* ============================================================ Stock atelier Sinthylène — application */
+const VERSION = "1.2.0";
+const LOGO = "data:image/png;base64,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";
+const DEMO = {"version": 1, "genere_le": "2026-12-03T05:51:00+01:00", "articles": [{"code": "HA.310-140", "designation": "PVC souple cristal 2 mm — laize 1,40 m", "code_fournisseur": "CR2-140", "fournisseur": "Fournisseur Démo A", "code_barres": "2000000003104", "unite": "ml", "type": "rouleau", "longueur_rouleau": 50, "laize": 1.4, "largeur_plaque": null, "longueur_plaque": null, "emplacement": "A1", "seuil_mini": 100, "actif": true, "stock": 381.6, "surface_m2": 534.24}, {"code": "HA.310-200", "designation": "PVC souple cristal 2 mm — laize 2,00 m", "code_fournisseur": "CR2-200", "fournisseur": "Fournisseur Démo A", "code_barres": "2000000003203", "unite": "ml", "type": "rouleau", "longueur_rouleau": 50, "laize": 2, "largeur_plaque": null, "longueur_plaque": null, "emplacement": "A1", "seuil_mini": 50, "actif": true, "stock": 118.5, "surface_m2": 237}, {"code": "HA.412-150", "designation": "Toile PVC enduite 650 g gris — laize 1,50 m", "code_fournisseur": "TP650-GR", "fournisseur": "Fournisseur Démo B", "code_barres": "", "unite": "ml", "type": "rouleau", "longueur_rouleau": 30, "laize": 1.5, "largeur_plaque": null, "longueur_plaque": null, "emplacement": "A3", "seuil_mini": 30, "actif": true, "stock": 27.5, "surface_m2": 41.25}, {"code": "HA.520-300", "designation": "Lanière PVC 300 × 3 mm", "code_fournisseur": "LAN3003", "fournisseur": "Fournisseur Démo C", "code_barres": "2000000005207", "unite": "ml", "type": "rouleau", "longueur_rouleau": 50, "laize": 0.3, "largeur_plaque": null, "longueur_plaque": null, "emplacement": "B2", "seuil_mini": 100, "actif": true, "stock": 410, "surface_m2": 123}, {"code": "HA.710-001", "designation": "Tube acier galvanisé Ø 40 — barre 6 m", "code_fournisseur": "TG40-6", "fournisseur": "Fournisseur Démo D", "code_barres": "2000000007102", "unite": "u", "type": "unitaire", "longueur_rouleau": null, "laize": null, "largeur_plaque": null, "longueur_plaque": null, "emplacement": "C1", "seuil_mini": 10, "actif": true, "stock": 22, "surface_m2": null}, {"code": "HA.710-310", "designation": "Équerre de fixation acier 310", "code_fournisseur": "EQ310", "fournisseur": "Fournisseur Démo D", "code_barres": "", "unite": "u", "type": "unitaire", "longueur_rouleau": null, "laize": null, "largeur_plaque": null, "longueur_plaque": null, "emplacement": "C2", "seuil_mini": 40, "actif": true, "stock": 126, "surface_m2": null}, {"code": "HA.820-010", "designation": "Œillet laiton Ø 10", "code_fournisseur": "OE10", "fournisseur": "Fournisseur Démo E", "code_barres": "", "unite": "u", "type": "unitaire", "longueur_rouleau": null, "laize": null, "largeur_plaque": null, "longueur_plaque": null, "emplacement": "D1", "seuil_mini": 500, "actif": true, "stock": 1680, "surface_m2": null}, {"code": "HA.PANPVCE5", "designation": "Plaque PVC expansé 5 × 3050 × 1560", "code_fournisseur": "PVCE5-3050", "fournisseur": "Fournisseur Démo F", "code_barres": "", "unite": "u", "type": "unitaire", "longueur_rouleau": null, "laize": null, "largeur_plaque": 1.56, "longueur_plaque": 3.05, "emplacement": "E1", "seuil_mini": 5, "actif": true, "stock": 14, "surface_m2": 66.612}], "utilisateurs": [{"nom": "Dominique", "role": "admin"}, {"nom": "Chef d'atelier", "role": "saisie"}, {"nom": "Opérateur 1", "role": "saisie"}, {"nom": "Magasin", "role": "saisie"}, {"nom": "ADV", "role": "consultation"}], "codes_barres_supp": {}, "mouvements": [{"id": "20261201-081500-d1", "date": "2026-12-01T08:15:00+01:00", "utilisateur": "Magasin", "type": "reception", "wh_in": "WH/IN/00187", "lignes": [{"code": "HA.310-140", "quantite": 100, "nb_rouleaux": 2}, {"code": "HA.520-300", "quantite": 150, "nb_rouleaux": 3}]}, {"id": "20261201-140200-d2", "date": "2026-12-01T14:02:00+01:00", "utilisateur": "Chef d'atelier", "type": "sortie", "lignes": [{"code": "HA.310-140", "quantite": 38.4, "nature": "consommation", "commande": "S02311"}, {"code": "HA.820-010", "quantite": 120, "nature": "consommation", "commande": "S02311"}]}, {"id": "20261202-093000-d3", "date": "2026-12-02T09:30:00+01:00", "utilisateur": "Opérateur 1", "type": "sortie", "lignes": [{"code": "HA.710-001", "quantite": 2, "nature": "rebut", "commentaire": "barres tordues à la livraison"}]}, {"id": "20261202-161000-d4", "date": "2026-12-02T16:10:00+01:00", "utilisateur": "Chef d'atelier", "type": "sortie", "lignes": [{"code": "HA.412-150", "quantite": 47.5, "nature": "consommation", "commande": "S02298"}, {"code": "HA.710-310", "quantite": 24, "nature": "consommation", "commande": "S02298"}]}, {"id": "20261203-080500-d5", "date": "2026-12-03T08:05:00+01:00", "utilisateur": "Dominique", "type": "inventaire", "lignes": [{"code": "HA.310-200", "quantite": 118.5}]}], "ids_traites": ["20261201-081500-d1", "20261201-140200-d2", "20261202-093000-d3", "20261202-161000-d4", "20261203-080500-d5"], "anomalies": []};
+const DELAI_ANNULATION_MIN = 15;
+
+/* ---------- stockage local (protégé : certains contextes interdisent localStorage) */
+const MEM = {};
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem("stk_" + k); return v == null ? (k in MEM ? MEM[k] : d) : JSON.parse(v); } catch (e) { return k in MEM ? MEM[k] : d; } },
+  set(k, v) { MEM[k] = v; try { localStorage.setItem("stk_" + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { delete MEM[k]; try { localStorage.removeItem("stk_" + k); } catch (e) {} }
+};
+
+/* ---------- icônes */
+const IC = {
+  retour: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  conso: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="4"/><circle cx="7" cy="12" r="1"/><path d="M7 8h13v8H7"/><path d="M14 16v4M18 16v4"/></svg>',
+  recep: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1z"/><path d="M15 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg>',
+  stock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>',
+  histo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  inv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3"/><path d="M9 12l2 2 4-4"/></svg>',
+  scan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>',
+  panier: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11.5l2-8H6.5"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>',
+  reglages: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>'
+};
+
+/* ---------- utilitaires */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const nb = (x, d = 3) => (x == null || isNaN(x)) ? "—" : Number(x).toLocaleString("fr-FR", { maximumFractionDigits: d });
+const lireNb = s => { if (s == null) return NaN; const t = String(s).replace(/\s/g, "").replace(",", "."); return t === "" ? NaN : Number(t); };
+const arr = x => Math.round(x * 1000) / 1000;
+function isoLocal(d = new Date()) {
+  const p = n => String(n).padStart(2, "0"), o = -d.getTimezoneOffset(), s = o >= 0 ? "+" : "-";
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${s}${p(Math.floor(Math.abs(o) / 60))}:${p(Math.abs(o) % 60)}`;
+}
+function nouvelId() {
+  const d = isoLocal().replace(/[-:]/g, "").replace("T", "-").slice(0, 15);
+  return d + "-" + Math.random().toString(36).slice(2, 8);
+}
+function dateFr(iso, court) {
+  const d = new Date(iso); if (isNaN(d)) return "";
+  const aujourd = new Date().toDateString() === d.toDateString();
+  const h = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  if (court && aujourd) return "aujourd'hui " + h;
+  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + " " + h;
+}
+function b64utf8(str) { const bytes = new TextEncoder().encode(str); let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
+function toast(msg, ms = 2600) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms); }
+function modale(html) {
+  return new Promise(res => {
+    const v = document.createElement("div"); v.className = "voile";
+    v.innerHTML = `<div class="modale">${html}</div>`;
+    document.body.appendChild(v);
+    v.addEventListener("click", e => { const b = e.target.closest("[data-rep]"); if (b) { v.remove(); res(b.dataset.rep); } else if (e.target === v) { v.remove(); res(null); } });
+    const f = v.querySelector("input"); if (f) setTimeout(() => f.focus(), 50);
+  });
+}
+async function confirmer(titre, texte, ok = "Valider", danger = false) {
+  const r = await modale(`<h3>${esc(titre)}</h3><p>${texte}</p><div class="actions"><button class="btn" data-rep="non">Retour</button><button class="btn ${danger ? "principal" : "sombre"}" data-rep="oui">${esc(ok)}</button></div>`);
+  return r === "oui";
+}
+
+/* ---------- état */
+const S = {
+  cfg: LS.get("config", null),
+  data: null,
+  charge_le: 0,
+  erreurChargement: "",
+  utilisateur: LS.get("utilisateur", ""),
+  panier: LS.get("panier", []),
+  pile: [],
+  ecran: null,
+  memo: { commande: "", wh_in: "", nature: "consommation" }
+};
+const estDemo = () => S.cfg && S.cfg.mode === "demo";
+const cleLocaux = () => estDemo() ? "locaux_demo" : "locaux";
+const locaux = () => LS.get(cleLocaux(), []);
+const setLocaux = l => LS.set(cleLocaux(), l);
+function moi() { return (S.data && S.data.utilisateurs || []).find(u => u.nom === S.utilisateur) || null; }
+const role = () => (moi() || {}).role || "consultation";
+const peutSaisir = () => role() === "admin" || role() === "saisie";
+const estAdmin = () => role() === "admin";
+
+/* ---------- données : articles, stock effectif, mouvements */
+function articles() { return (S.data && S.data.articles) || []; }
+function article(code) { return articles().find(a => a.code === code); }
+function nonTraites() {
+  const ids = new Set(estDemo() ? [] : (S.data && S.data.ids_traites) || []);
+  return locaux().filter(x => !ids.has(x.m.id)).map(x => x.m).sort((a, b) => a.date < b.date ? -1 : 1);
+}
+function tousMouvements() {
+  const vus = new Set(), res = [];
+  for (const m of nonTraites()) { vus.add(m.id); res.push(Object.assign({ _attente: true }, m)); }
+  for (const m of (S.data && S.data.mouvements) || []) if (!vus.has(m.id)) res.push(m);
+  return res.sort((a, b) => a.date < b.date ? 1 : -1);
+}
+function stockEffectif() {
+  const s = {};
+  for (const a of articles()) s[a.code] = a.stock;
+  const index = {}; for (const m of tousMouvements()) index[m.id] = m;
+  for (const m of nonTraites()) {
+    const L = m.lignes || [];
+    if (m.type === "sortie") L.forEach(l => s[l.code] = arr((s[l.code] || 0) - l.quantite));
+    else if (m.type === "reception") L.forEach(l => s[l.code] = arr((s[l.code] || 0) + l.quantite));
+    else if (m.type === "inventaire") L.forEach(l => s[l.code] = l.quantite);
+    else if (m.type === "annulation") {
+      const c = index[m.annule]; if (!c) continue;
+      const sens = c.type === "sortie" ? 1 : c.type === "reception" ? -1 : 0;
+      (c.lignes || []).forEach(l => s[l.code] = arr((s[l.code] || 0) + sens * l.quantite));
+    }
+  }
+  return s;
+}
+function annulations() {
+  const r = {};
+  for (const m of tousMouvements()) { if (m.annule_par) r[m.id] = m.annule_par; if (m.type === "annulation") r[m.annule] = { utilisateur: m.utilisateur, date: m.date, id: m.id }; }
+  return r;
+}
+function codesBarres() {
+  const map = {};
+  for (const a of articles()) if (a.code_barres) map[a.code_barres] = a.code;
+  Object.assign(map, (S.data && S.data.codes_barres_supp) || {});
+  for (const m of nonTraites()) if (m.type === "association_code_barre") map[m.code_barres] = m.code;
+  return map;
+}
+function trouverParCodeBarres(cb) {
+  const map = codesBarres(), c = String(cb).trim();
+  if (map[c]) return article(map[c]);
+  // étiquettes Odoo dont le code-barres est la référence interne (ex. HA.310)
+  const parCode = article(c) || articles().find(a => a.code.toLowerCase() === c.toLowerCase());
+  if (parCode) return parCode;
+  const sansZ = c.replace(/^0+/, "");
+  for (const k in map) if (k.replace(/^0+/, "") === sansZ) return article(map[k]);
+  return null;
+}
+function surfaceArt(a, s) {
+  const u = String(a.unite || "").toLowerCase();
+  if (u === "m²" || u === "m2") return s;
+  if (u === "ml" && a.laize) return s * a.laize;
+  if ((u === "u" || u === "pce") && a.largeur_plaque && a.longueur_plaque) return s * a.largeur_plaque * a.longueur_plaque;
+  return null;
+}
+const m2 = (a, s) => { const v = surfaceArt(a, s); return v == null ? "" : `${nb(v, 1)} m²`; };
+function formatArt(a) {
+  if (a.laize) return `Laize ${nb(a.laize)} m`;
+  if (a.largeur_plaque && a.longueur_plaque) return `Plaque ${nb(a.largeur_plaque)} × ${nb(a.longueur_plaque)} m`;
+  return "";
+}
+function sousSeuil(a, s) { return a.seuil_mini != null && s <= a.seuil_mini; }
+
+/* ---------- recherche : texte libre, plusieurs mots (ET), * = n'importe quels caractères */
+function rechercher(q, limite = 60) {
+  q = norm(q).trim();
+  const actifs = articles().filter(a => a.actif !== false);
+  if (q.length < 2) return [];
+  const exact = trouverParCodeBarres(q);
+  const termes = q.split(/\s+/).filter(Boolean).map(t => t.includes("*") ? new RegExp(t.split("*").map(x => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")) : t);
+  const res = [];
+  for (const a of actifs) {
+    const champ = norm([a.code, a.designation, a.code_fournisseur, a.fournisseur].join(" | "));
+    if (termes.every(t => typeof t === "string" ? champ.includes(t) : t.test(champ))) {
+      const c = norm(a.code);
+      res.push({ a, rang: c === q ? 0 : c.startsWith(q) ? 1 : norm(a.code_fournisseur) === q ? 2 : 3 });
+    }
+  }
+  res.sort((x, y) => x.rang - y.rang || x.a.code.localeCompare(y.a.code));
+  let liste = res.map(x => x.a);
+  if (exact) liste = [exact].concat(liste.filter(a => a !== exact));
+  return liste.slice(0, limite);
+}
+
+/* ---------- GitHub */
+const API = "https://api.github.com";
+function entetes(extra) { return Object.assign({ Authorization: "Bearer " + S.cfg.token, "X-GitHub-Api-Version": "2022-11-28" }, extra || {}); }
+async function chargerDonnees(silencieux) {
+  if (!S.cfg) return;
+  if (estDemo()) { S.data = JSON.parse(JSON.stringify(DEMO)); S.charge_le = Date.now(); S.erreurChargement = ""; return; }
+  try {
+    const url = `${API}/repos/${encodeURIComponent(S.cfg.owner)}/${encodeURIComponent(S.cfg.repo)}/contents/sorties/data.json?ref=${encodeURIComponent(S.cfg.branch || "main")}&t=${Date.now()}`;
+    const r = await fetch(url, { headers: entetes({ Accept: "application/vnd.github.raw+json" }), cache: "no-store" });
+    if (r.status === 401) throw new Error("Jeton GitHub refusé (expiré ou révoqué). Vérifiez les réglages.");
+    if (r.status === 404) throw new Error("sorties/data.json introuvable. Vérifiez le dépôt, ou lancez une première fois l'Action « Calcul du stock ».");
+    if (!r.ok) throw new Error("Erreur GitHub " + r.status);
+    S.data = await r.json();
+    LS.set("cache_data", S.data);
+    S.charge_le = Date.now(); S.erreurChargement = "";
+  } catch (e) {
+    S.erreurChargement = e.message === "Failed to fetch" ? "Réseau indisponible : données de la dernière consultation." : e.message;
+    if (!S.data) S.data = LS.get("cache_data", null);
+    if (!silencieux) toast(S.erreurChargement, 4000);
+  }
+}
+async function pousser(m) {
+  if (estDemo()) return;
+  const chemin = `journal/${m.date.slice(0, 7)}/${m.id}.json`;
+  const lib = { sortie: "Sortie", reception: "Réception", inventaire: "Inventaire", annulation: "Annulation", association_code_barre: "Code-barres", demande_article: "Demande d'article" }[m.type] || m.type;
+  const r = await fetch(`${API}/repos/${encodeURIComponent(S.cfg.owner)}/${encodeURIComponent(S.cfg.repo)}/contents/${chemin}`, {
+    method: "PUT", headers: entetes({ Accept: "application/vnd.github+json", "Content-Type": "application/json" }),
+    body: JSON.stringify({ message: `${lib} — ${m.utilisateur}`, content: b64utf8(JSON.stringify(m, null, 1)), branch: S.cfg.branch || "main" })
+  });
+  if (r.status === 422) return; // déjà envoyé
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "Jeton GitHub refusé ou sans droit d'écriture" : "Erreur GitHub " + r.status);
+}
+let envoiEnCours = false;
+async function envoyerAttente() {
+  if (envoiEnCours) return; envoiEnCours = true;
+  let envoyes = 0;
+  try {
+    for (const x of locaux()) {
+      if (x.statut === "envoye") continue;
+      try { await pousser(x.m); majLocal(x.m.id, { statut: "envoye", erreur: "" }); envoyes++; }
+      catch (e) { majLocal(x.m.id, { statut: "attente", erreur: e.message === "Failed to fetch" ? "réseau" : e.message }); break; }
+    }
+  } finally { envoiEnCours = false; }
+  if (envoyes && !estDemo()) { planifierRechargement(); }
+  majFlottant(); majBarre();
+  return envoyes;
+}
+function majLocal(id, champs) { setLocaux(locaux().map(x => x.m.id === id ? Object.assign(x, champs) : x)); }
+let minuteurs = [];
+function planifierRechargement() {
+  minuteurs.forEach(clearTimeout);
+  minuteurs = [75, 150].map(s => setTimeout(async () => { await chargerDonnees(true); if (["accueil", "stock", "historique"].includes(S.ecran && S.ecran.nom)) rendre(); else majBarre(); }, s * 1000));
+}
+async function enregistrer(m) {
+  m.id = nouvelId(); m.date = isoLocal(); m.utilisateur = S.utilisateur; m.appareil = navigator.userAgent.slice(0, 80); m.version_app = VERSION;
+  const l = locaux().filter(x => x.statut !== "envoye" || (Date.now() - new Date(x.m.date)) < 12 * 864e5);
+  l.push({ m, statut: estDemo() ? "envoye" : "attente" });
+  setLocaux(l);
+  envoyerAttente().then(() => { const x = locaux().find(y => y.m.id === m.id); if (x && x.statut !== "envoye") toast("Saisie gardée sur l'appareil : envoi automatique dès que possible", 4000); });
+  return m;
+}
+
+/* ---------- navigation */
+function aller(nom, params = {}, remplacer = false) {
+  if (S.ecran && !remplacer) S.pile.push(S.ecran);
+  S.ecran = Object.assign({ nom }, params);
+  try { history.pushState({ n: S.pile.length }, ""); } catch (e) {}
+  rendre(); window.scrollTo(0, 0);
+}
+function retour() {
+  if (!S.pile.length) { S.ecran = { nom: "accueil" }; } else S.ecran = S.pile.pop();
+  rendre();
+}
+function accueil() { S.pile = []; S.ecran = { nom: "accueil" }; rendre(); window.scrollTo(0, 0); }
+window.addEventListener("popstate", () => { if ($(".scan-voile")) { fermerScan(); return; } if ($(".voile")) { $(".voile").remove(); return; } if (S.pile.length) retour(); });
+
+const TITRES = { accueil: "Stock atelier", utilisateur: "Qui êtes-vous ?", config: "Mise en service", recherche: "", article: "", panier: "Panier", fait: "Enregistré", stock: "Consulter le stock", historique: "Historique", demande: "Demande de création d'article", inconnu: "Code-barres inconnu", reglages: "Réglages" };
+const MODES = { consommer: "Consommer", reception: "Réceptionner", inventaire: "Inventaire", stock: "Consulter le stock", associer: "Associer le code-barres" };
+
+function majBarre() {
+  const e = S.ecran || { nom: "accueil" };
+  let titre = TITRES[e.nom] || "";
+  if (e.nom === "recherche") titre = MODES[e.mode];
+  if (e.nom === "article") titre = MODES[e.mode] || "Article";
+  const btnRetour = e.nom !== "accueil" && !(e.nom === "config" && !S.cfg) && !(e.nom === "erreur") && !(e.nom === "utilisateur" && !S.utilisateur) ? `<button class="retour" data-act="retour" aria-label="Retour">${IC.retour}</button>` : "";
+  const u = S.utilisateur && e.nom !== "utilisateur" ? `<button class="puce-u" data-act="changerUtilisateur">${esc(S.utilisateur)}</button>` : "";
+  $("#barre").innerHTML = `${btnRetour}<h1>${esc(titre)}</h1>${u}<img src="${LOGO}" alt="Sinthylène" class="${e.nom === "accueil" ? "" : "logo-sec"}">`;
+  $("#bandeau-demo").innerHTML = estDemo() ? '<div class="demo">Mode démonstration — données fictives, rien n\'est envoyé</div>' : "";
+}
+function majFlottant() {
+  const e = S.ecran || {};
+  const n = S.panier.length;
+  $("#flottant").innerHTML = n && !["panier", "config", "utilisateur", "fait"].includes(e.nom) && peutSaisir()
+    ? `<button class="panier-flottant" data-act="voirPanier">${IC.panier} Panier · ${n} ligne${n > 1 ? "s" : ""}</button>` : "";
+}
+
+/* ---------- rendu des écrans */
+function rendre() {
+  if (!S.cfg) S.ecran = { nom: "config" };
+  else if (!S.data && S.ecran && S.ecran.nom !== "config" && S.ecran.nom !== "reglages") S.ecran = { nom: "erreur" };
+  else if (S.data && (!S.utilisateur || !moi()) && !["config", "reglages", "utilisateur"].includes((S.ecran || {}).nom)) S.ecran = { nom: "utilisateur" };
+  if (!S.ecran) S.ecran = { nom: "accueil" };
+  majBarre();
+  const f = ECRANS[S.ecran.nom] || ECRANS.accueil;
+  $("#app").innerHTML = f(S.ecran);
+  majFlottant();
+  const auto = $("[data-focus]"); if (auto && matchMedia("(pointer:fine)").matches) auto.focus();
+  if (S.ecran.nom === "article") majCalcul();
+}
+
+const ECRANS = {
+  erreur() {
+    return `<div class="vide"><p><b>Impossible de charger les données.</b></p><p>${esc(S.erreurChargement)}</p>
+      <div class="actions"><button class="btn principal" data-act="actualiser">Réessayer</button><button class="btn" data-act="reglages">Réglages</button></div></div>`;
+  },
+
+  config() {
+    const c = Object.assign({ owner: "", repo: "sinthylene-stock", branch: "main", token: "" }, S.cfg && S.cfg.mode === "github" ? S.cfg : {});
+    return `<p>Choisissez comment utiliser l'application sur cet appareil.</p>
+    <div class="grille" style="grid-template-columns:1fr">
+      <button class="gros" data-act="modeDemo">${IC.stock}Essayer en mode démonstration<small>données fictives, aucune connexion</small></button>
+    </div>
+    <div class="section-t">Connexion au dépôt GitHub</div>
+    <div class="form">
+      <label>Propriétaire du dépôt (compte ou organisation)</label><input id="c-owner" value="${esc(c.owner)}" placeholder="ex. dmorel-synthi" autocapitalize="off" autocorrect="off">
+      <label>Nom du dépôt des données</label><input id="c-repo" value="${esc(c.repo)}" autocapitalize="off" autocorrect="off">
+      <label>Branche</label><input id="c-branch" value="${esc(c.branch || "main")}" autocapitalize="off">
+      <label>Jeton d'accès (fine-grained, limité à ce dépôt, droit « Contents : read and write »)</label><input id="c-token" type="password" value="${esc(c.token || "")}" placeholder="github_pat_…" autocomplete="off">
+      <p class="aide">Le jeton reste sur cet appareil. En cas de perte de l'appareil, révoquez-le dans GitHub.</p>
+      <div class="actions"><button class="btn principal" data-act="enregistrerConfig">Se connecter</button></div>
+    </div>`;
+  },
+
+  reglages() {
+    const c = S.cfg || {};
+    const att = locaux().filter(x => x.statut !== "envoye").length;
+    return `<div class="fiche"><div class="infos"><span>Mode : <b>${estDemo() ? "démonstration" : "GitHub"}</b></span>
+      ${!estDemo() ? `<span>Dépôt : <b>${esc(c.owner)}/${esc(c.repo)}</b> (${esc(c.branch || "main")})</span>` : ""}
+      <span>Utilisateur : <b>${esc(S.utilisateur || "—")}</b> (${esc(role())})</span>
+      <span>Données du : <b>${S.data ? dateFr(S.data.genere_le) : "—"}</b></span>
+      <span>Saisies en attente d'envoi : <b>${att}</b></span><span>Version ${VERSION}</span></div></div>
+      ${S.data && S.data.anomalies && S.data.anomalies.length && estAdmin() ? `<div class="avert"><b>Anomalies signalées par le calcul :</b><br>${S.data.anomalies.slice(-8).map(esc).join("<br>")}</div>` : ""}
+      <div class="actions">
+        ${!estDemo() ? '<button class="btn" data-act="testerConnexion">Tester la connexion</button>' : ""}
+        ${att ? '<button class="btn sombre" data-act="renvoyer">Renvoyer les saisies en attente</button>' : ""}
+        <button class="btn" data-act="changerUtilisateur">Changer d'utilisateur</button>
+        ${estDemo() ? '<button class="btn" data-act="resetDemo">Réinitialiser la démo</button>' : ""}
+        <button class="btn" data-act="modifierConnexion">${estDemo() ? "Passer en mode GitHub" : "Modifier la connexion"}</button>
+      </div>`;
+  },
+
+  utilisateur() {
+    const us = (S.data && S.data.utilisateurs) || [];
+    if (!us.length) return `<div class="vide">Aucun utilisateur dans l'onglet « Utilisateurs » de articles.xlsx.</div>`;
+    const lib = { admin: "administrateur", saisie: "saisie", consultation: "consultation" };
+    return `<p class="aide">Votre nom sera associé à chaque saisie faite depuis cet appareil.</p>
+      <div class="liste-u">${us.map(u => `<button data-act="choisirUtilisateur" data-nom="${esc(u.nom)}" class="${u.nom === S.utilisateur ? "choisi" : ""}"><span>${esc(u.nom)}</span><span class="badge contour">${lib[u.role] || u.role}</span></button>`).join("")}</div>`;
+  },
+
+  accueil() {
+    const st = stockEffectif();
+    const nSeuil = articles().filter(a => a.actif !== false && sousSeuil(a, st[a.code])).length;
+    const att = locaux().filter(x => x.statut !== "envoye").length;
+    const integ = estDemo() ? 0 : nonTraites().length;
+    const s = peutSaisir();
+    return `<div class="grille">
+      ${s ? `<button class="gros principal" data-act="mode" data-mode="consommer">${IC.conso}Consommer<small>sortie · rebut</small></button>` : ""}
+      ${s ? `<button class="gros" data-act="mode" data-mode="reception">${IC.recep}Réceptionner<small>entrée en stock</small></button>` : ""}
+      <button class="gros" data-act="voirStock">${IC.stock}Stock${nSeuil ? `<small><span class="badge rouge">${nSeuil} sous le seuil</span></small>` : "<small>par article</small>"}</button>
+      <button class="gros" data-act="voirHistorique">${IC.histo}Historique<small>mouvements</small></button>
+      ${estAdmin() ? `<button class="gros" data-act="mode" data-mode="inventaire">${IC.inv}Inventaire<small>comptage · ajustement</small></button>` : ""}
+    </div>
+    <div class="etat">
+      <span>Stock mis à jour ${S.data ? dateFr(S.data.genere_le, true) : "—"}</span>
+      ${integ ? `<span class="badge contour">${integ} saisie${integ > 1 ? "s" : ""} en cours d'intégration</span>` : ""}
+      ${att ? `<span class="badge rouge">${att} en attente d'envoi</span>` : ""}
+      <button class="lien" data-act="actualiser">Actualiser</button>
+      <span style="flex:1"></span>
+      <button class="lien" data-act="reglages" style="display:flex;gap:4px;align-items:center;text-decoration:none;color:var(--texte2)">${IC.reglages} Réglages</button>
+    </div>
+    ${S.erreurChargement ? `<div class="avert">${esc(S.erreurChargement)}</div>` : ""}`;
+  },
+
+  recherche(e) {
+    const q = e.q || "";
+    const res = e.mode === "stock" ? listeStock(q, e.seuil) : rechercher(q);
+    const st = stockEffectif();
+    let corps;
+    if (e.mode !== "stock" && norm(q).trim().length < 2) corps = `<div class="aide">Tapez au moins 2 caractères (nom, code HA., code ou nom fournisseur) ou scannez le code-barres. Plusieurs mots = tous présents ; <code class="k">*</code> remplace n'importe quels caractères.</div>`;
+    else if (!res.length) corps = `<div class="vide">Aucun article trouvé pour « ${esc(q)} ».${e.mode !== "stock" && peutSaisir() ? `<div class="actions" style="justify-content:center"><button class="btn" data-act="demande" data-des="${esc(q)}">Demander la création de l'article</button></div>` : ""}</div>`;
+    else corps = res.map(a => carteArticle(a, st[a.code])).join("") + (res.length >= (e.mode === "stock" ? 200 : 60) ? `<div class="aide">Liste limitée : affinez la recherche.</div>` : "");
+    const assoc = e.mode === "associer" ? `<div class="avert">Choisissez l'article auquel associer le code-barres <b>${esc(e.cb)}</b>.</div>` : "";
+    let totalM2 = "";
+    if (e.mode === "stock") { let t = 0, n = 0; res.forEach(a => { const v = surfaceArt(a, st[a.code]); if (v != null && v > 0) { t += v; n++; } }); if (n) totalM2 = `<span class="aide" style="margin:0 0 0 auto;align-self:center">Surface disponible (${n} art.) : <b>${nb(t, 0)} m²</b></span>`; }
+    const filtreSeuil = e.mode === "stock" ? `<div class="filtres"><button data-act="filtreSeuil" class="${e.seuil ? "actif" : ""}">Sous le seuil seulement</button>${totalM2}</div>` : "";
+    return `${assoc}<div class="champ-recherche"><input id="q" data-focus value="${esc(q)}" placeholder="${e.mode === "stock" ? "Filtrer les articles…" : "Rechercher un article…"}" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search">
+      ${e.mode !== "associer" ? `<button class="btn-scan" data-act="scanner" aria-label="Scanner">${IC.scan}</button>` : ""}</div>${filtreSeuil}<div id="resultats">${corps}</div>`;
+  },
+
+  article(e) {
+    const a = article(e.code);
+    if (!a) return `<div class="vide">Article introuvable.</div>`;
+    const st = stockEffectif()[a.code];
+    const rlx = a.type === "rouleau" && a.longueur_rouleau ? ` <small>≈ ${nb(st / a.longueur_rouleau, 1)} rouleau(x) de ${nb(a.longueur_rouleau)} ${esc(a.unite)}</small>` : "";
+    const fiche = `<div class="fiche"><div class="code">${esc(a.code)}</div><h2>${esc(a.designation)}</h2>
+      <div class="infos">${a.fournisseur ? `<span>${esc(a.fournisseur)}${a.code_fournisseur ? " · réf. " + esc(a.code_fournisseur) : ""}</span>` : ""}
+      ${formatArt(a) ? `<span>${formatArt(a)}</span>` : ""}${a.emplacement ? `<span>Empl. <b>${esc(a.emplacement)}</b></span>` : ""}${a.seuil_mini != null ? `<span>Seuil mini ${nb(a.seuil_mini)} ${esc(a.unite)}</span>` : ""}</div>
+      <div class="chiffre">${nb(st)} <small>${esc(a.unite)}</small>${sousSeuil(a, st) ? ' <span class="badge rouge">≤ seuil</span>' : ""}</div>${rlx}${m2(a, st) ? `<div style="font-size:15px;margin-top:2px">soit <b>${m2(a, st)}</b> disponibles</div>` : ""}</div>`;
+    let ong = "";
+    const modes = [];
+    if (peutSaisir()) modes.push(["consommer", "Consommer"], ["reception", "Réceptionner"]);
+    if (estAdmin()) modes.push(["inventaire", "Inventaire"]);
+    if (modes.length && e.mode !== "stock") ong = `<div class="onglets">${modes.map(([m, l]) => `<button data-act="changerMode" data-mode="${m}" class="${e.mode === m ? "actif" : ""}">${l}</button>`).join("")}</div>`;
+    let form = "";
+    if (e.mode === "consommer") form = formConso(a, st, e);
+    else if (e.mode === "reception") form = formRecep(a, e);
+    else if (e.mode === "inventaire") form = formInv(a, st);
+    else form = (modes.length ? `<div class="actions">${modes.map(([m, l]) => `<button class="btn ${m === "consommer" ? "principal" : ""}" data-act="changerMode" data-mode="${m}">${l}</button>`).join("")}</div>` : "");
+    const h = tousMouvements().filter(m => (m.lignes || []).some(l => l.code === a.code)).slice(0, 8);
+    const histo = `<div class="section-t">Derniers mouvements</div>${h.length ? h.map(m => carteMvt(m, a.code)).join("") : '<div class="aide">Aucun mouvement récent.</div>'}`;
+    return fiche + ong + form + histo;
+  },
+
+  panier() {
+    if (!S.panier.length) return `<div class="vide">Le panier est vide.</div>`;
+    const lib = { consommation: "Consommation", rebut: "Rebut", reception: "Réception" };
+    return `<p class="aide">Vérifiez puis validez : chaque ligne sera enregistrée à votre nom.</p>
+      ${S.panier.map((l, i) => { const a = article(l.code) || { designation: "?", unite: "" };
+        return `<div class="mvt"><div class="tete"><span class="badge ${l.nature === "rebut" ? "rouge" : ""}">${lib[l.nature]}</span><button class="lien" data-act="retirerPanier" data-i="${i}">Retirer</button></div>
+        <ul class="lignes"><li><span><b>${esc(l.code)}</b> ${esc(a.designation)}</span><b>${l.nature === "reception" ? "+" : "−"}${nb(l.quantite)} ${esc(a.unite)}</b></li></ul>
+        <div class="aide" style="margin:2px 0 0">${l.nb_rouleaux ? l.nb_rouleaux + " rouleau(x) · " : ""}${l.commande ? "Commande " + esc(l.commande) + " · " : ""}${l.wh_in ? esc(l.wh_in) + " · " : ""}${esc(l.commentaire || "")}</div></div>`; }).join("")}
+      <div class="actions"><button class="btn" data-act="viderPanier">Vider</button><button class="btn principal" data-act="validerPanier">Valider ${S.panier.length} ligne${S.panier.length > 1 ? "s" : ""}</button></div>
+      <div class="actions"><button class="btn sombre" data-act="mode" data-mode="consommer">+ Ajouter une consommation</button><button class="btn sombre" data-act="mode" data-mode="reception">+ Ajouter une réception</button></div>`;
+  },
+
+  fait(e) {
+    const ms = e.ids.map(id => locaux().find(x => x.m.id === id)).filter(Boolean).map(x => x.m);
+    const n = ms.reduce((t, m) => t + (m.lignes || []).length, 0);
+    return `<div class="ok-grand"><div class="rond">${IC.ok}</div><h2>${e.titre || "Saisie enregistrée"}</h2>
+      <p class="aide">${n ? n + " ligne" + (n > 1 ? "s" : "") + " · " : ""}${estDemo() ? "mode démonstration" : "envoyée au stock, intégration sous 1 à 2 minutes"}</p></div>
+      ${ms.map(m => carteMvt(m)).join("")}
+      <div class="actions">${e.mode ? `<button class="btn principal" data-act="mode" data-mode="${e.mode}" data-remplacer="1">Nouvelle saisie</button>` : ""}<button class="btn" data-act="accueil">Accueil</button></div>`;
+  },
+
+  historique(e) {
+    const f = e.f || { qui: "tous", type: "", txt: "" };
+    const ann = annulations();
+    let ms = tousMouvements();
+    if (f.qui === "moi") ms = ms.filter(m => m.utilisateur === S.utilisateur);
+    if (f.type) ms = ms.filter(m => f.type === "rebut" ? m.type === "sortie" && (m.lignes || []).some(l => l.nature === "rebut") : f.type === "consommation" ? m.type === "sortie" && (m.lignes || []).some(l => l.nature !== "rebut") : m.type === f.type);
+    if (f.txt && f.txt.trim().length >= 2) { const t = norm(f.txt); ms = ms.filter(m => (m.lignes || []).some(l => { const a = article(l.code) || {}; return norm(l.code + " " + (a.designation || "")).includes(t); }) || norm(m.commande || "").includes(t) || norm(m.wh_in || "").includes(t)); }
+    const total = ms.length; ms = ms.slice(0, 150);
+    const opt = [["", "Tous types"], ["consommation", "Consommations"], ["rebut", "Rebuts"], ["reception", "Réceptions"], ["inventaire", "Inventaires"], ["annulation", "Annulations"], ["association_code_barre", "Codes-barres"], ["demande_article", "Demandes d'article"]];
+    return `<div class="filtres">
+      <button data-act="filtreHisto" data-k="qui" data-v="tous" class="${f.qui !== "moi" ? "actif" : ""}">Tout le monde</button>
+      <button data-act="filtreHisto" data-k="qui" data-v="moi" class="${f.qui === "moi" ? "actif" : ""}">Mes saisies</button>
+      <select id="h-type">${opt.map(([v, l]) => `<option value="${v}" ${f.type === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <input id="h-txt" placeholder="Article, commande, WH/IN…" value="${esc(f.txt || "")}">
+    </div>
+    <div class="aide">${total} mouvement${total > 1 ? "s" : ""} sur les 60 derniers jours${total > 150 ? " (150 affichés)" : ""}. L'historique complet est dans les fichiers Excel du dépôt.</div>
+    ${ms.length ? ms.map(m => carteMvt(m, null, ann)).join("") : '<div class="vide">Aucun mouvement.</div>'}`;
+  },
+
+  demande(e) {
+    return `<p class="aide">L'article sera créé par l'administrateur dans Odoo puis dans le référentiel. Vous serez prévenu à la prochaine mise à jour.</p>
+    <div class="form">
+      <label>Désignation *</label><input id="d-des" data-focus value="${esc(e.des || "")}">
+      <label>Fournisseur</label><input id="d-four">
+      <label>Code fournisseur</label><input id="d-ref">
+      <label>Code-barres</label><input id="d-cb" value="${esc(e.cb || "")}" inputmode="numeric">
+      <label>Commentaire (usage, quantité reçue…)</label><textarea id="d-com"></textarea>
+      <div class="actions"><button class="btn principal" data-act="envoyerDemande">Envoyer la demande</button></div>
+    </div>`;
+  },
+
+  inconnu(e) {
+    return `<div class="fiche"><div class="code">Code scanné</div><h2 style="font-family:monospace;font-size:24px">${esc(e.cb)}</h2>
+      <div class="infos">Ce code-barres n'est associé à aucun article.</div></div>
+      <div class="actions" style="flex-direction:column">
+        ${peutSaisir() ? `<button class="btn principal" data-act="associer" data-cb="${esc(e.cb)}">Associer à un article existant</button>
+        <button class="btn" data-act="demande" data-cb="${esc(e.cb)}">Demander la création d'un article</button>` : ""}
+        <button class="btn" data-act="scanner">Scanner à nouveau</button>
+      </div>`;
+  }
+};
+ECRANS.stock = ECRANS.recherche;
+
+function rendreEnGardant(ids = ["f-cde", "f-com", "f-whin"]) {
+  const v = {}; ids.forEach(i => { const el = $("#" + i); if (el) v[i] = el.value; });
+  rendre(); ids.forEach(i => { const el = $("#" + i); if (el && v[i] != null) el.value = v[i]; });
+}
+/* ---------- composants */
+function listeStock(q, seuil) {
+  const st = stockEffectif();
+  let l = q && norm(q).trim().length >= 2 ? rechercher(q, 200) : articles().filter(a => a.actif !== false);
+  if (seuil) l = l.filter(a => sousSeuil(a, st[a.code]));
+  return l.slice(0, 200);
+}
+function carteArticle(a, s) {
+  const alerte = sousSeuil(a, s) ? ' <span class="badge rouge">≤ seuil</span>' : s < 0 ? ' <span class="badge rouge">négatif</span>' : "";
+  return `<div class="carte" data-act="ouvrir" data-code="${esc(a.code)}"><div><div class="code">${esc(a.code)}</div><div class="des">${esc(a.designation)}</div>
+    <div class="four">${esc(a.fournisseur)}${a.code_fournisseur ? " · " + esc(a.code_fournisseur) : ""}${a.emplacement ? " · empl. " + esc(a.emplacement) : ""}</div></div>
+    <div class="qte">${nb(s)} ${esc(a.unite)}${alerte}${a.type === "rouleau" && a.longueur_rouleau ? `<small>≈ ${nb(s / a.longueur_rouleau, 1)} rlx</small>` : ""}${m2(a, s) ? `<small>${m2(a, s)}</small>` : ""}</div></div>`;
+}
+function carteMvt(m, codeSeul, ann) {
+  ann = ann || annulations();
+  const lib = { sortie: "Sortie", reception: "Réception", inventaire: "Inventaire", annulation: "Annulation", association_code_barre: "Code-barres associé", demande_article: "Demande d'article" };
+  const annule = ann[m.id];
+  let lignes = "";
+  if (m.type === "association_code_barre") lignes = `<li><span>${esc(m.code_barres)} → <b>${esc(m.code)}</b> ${esc((article(m.code) || {}).designation || "")}</span></li>`;
+  else if (m.type === "demande_article") lignes = `<li><span>${esc((m.demande || {}).designation)}</span></li>`;
+  else if (m.type === "annulation") { const c = tousMouvements().find(x => x.id === m.annule); lignes = `<li><span>Annule la saisie du ${c ? dateFr(c.date) + " (" + esc(c.utilisateur) + ")" : esc(m.annule)}</span></li>`; }
+  else lignes = (m.lignes || []).filter(l => !codeSeul || l.code === codeSeul).map(l => {
+    const a = article(l.code) || { designation: "", unite: "" };
+    const sg = m.type === "reception" ? "+" : m.type === "inventaire" ? "= " : "−";
+    const reb = l.nature === "rebut" ? ' <span class="badge rouge">rebut</span>' : "";
+    return `<li><span><b>${esc(l.code)}</b> ${codeSeul ? "" : esc(a.designation)}${reb}${l.commande ? ` <span class="badge contour">${esc(l.commande)}</span>` : ""}</span><b>${sg}${nb(l.quantite)} ${esc(a.unite)}</b></li>`;
+  }).join("");
+  const age = (Date.now() - new Date(m.date)) / 60000;
+  const peutAnnuler = !annule && (m.type === "sortie" || m.type === "reception") && peutSaisir() && (estAdmin() || (m.utilisateur === S.utilisateur && age <= DELAI_ANNULATION_MIN));
+  const etat = m._attente && !estDemo() ? (locaux().find(x => x.m.id === m.id && x.statut !== "envoye") ? '<span class="badge rouge">en attente d\'envoi</span>' : '<span class="badge contour">intégration en cours</span>') : "";
+  return `<div class="mvt ${annule ? "annule" : ""}"><div class="tete"><span><b>${lib[m.type] || m.type}</b> · ${dateFr(m.date, true)} · ${esc(m.utilisateur)}${m.wh_in ? " · " + esc(m.wh_in) : ""}</span><span>${etat}</span></div>
+    <ul class="lignes">${lignes}</ul>
+    ${annule ? `<div class="aide" style="margin:4px 0 0">Annulée par ${esc(annule.utilisateur)} ${dateFr(annule.date, true)}</div>` : ""}
+    ${peutAnnuler ? `<div style="text-align:right"><button class="lien" data-act="annuler" data-id="${esc(m.id)}">Annuler cette saisie</button></div>` : ""}</div>`;
+}
+
+function formConso(a, st, e) {
+  const nat = e.nature || S.memo.nature;
+  const rouleau = a.type === "rouleau";
+  const reste = !!e.reste;
+  let estim = "";
+  if (rouleau && a.longueur_rouleau && st > 0) { const r = arr(st % a.longueur_rouleau); estim = r > 0 ? r : a.longueur_rouleau; }
+  const qte = reste ? `<label>Longueur du rouleau entamé avant découpe</label><div class="qte-ligne"><input id="f-avant" inputmode="decimal" value="${estim === "" ? "" : String(estim).replace(".", ",")}"><span class="unite">${esc(a.unite)}</span></div>
+      <p class="aide">Pré-rempli par estimation (stock modulo longueur d'un rouleau) : corrigez si besoin.</p>
+      <label>Reste mesuré après découpe</label><div class="qte-ligne"><input id="f-reste" data-focus inputmode="decimal"><span class="unite">${esc(a.unite)}</span></div>`
+    : `<label>Quantité ${nat === "rebut" ? "mise au rebut" : "consommée"}</label><div class="qte-ligne"><input id="f-qte" data-focus inputmode="decimal" placeholder="0"><span class="unite">${esc(a.unite)}</span></div>`;
+  return `<div class="form">
+    <div class="onglets nature"><button data-act="nature" data-v="consommation" class="${nat !== "rebut" ? "actif" : ""}">Consommation</button><button data-act="nature" data-v="rebut" class="rebut ${nat === "rebut" ? "actif" : ""}">Rebut</button></div>
+    ${qte}
+    ${rouleau ? `<button class="lien" data-act="basculerReste">${reste ? "Saisir directement la quantité consommée" : "Saisir plutôt le reste du rouleau entamé"}</button>` : ""}
+    <div id="calcul"></div>
+    <label>N° de commande (facultatif)</label><input id="f-cde" value="${esc(S.memo.commande)}" placeholder="ex. S01234" autocapitalize="characters">
+    <label>Commentaire (facultatif)</label><input id="f-com" placeholder="${nat === "rebut" ? "Motif du rebut" : ""}">
+    <div class="actions"><button class="btn" data-act="ajouterPanier">Ajouter au panier</button><button class="btn principal" data-act="validerDirect">Valider</button></div></div>`;
+}
+function formRecep(a, e) {
+  const rouleau = a.type === "rouleau" && a.longueur_rouleau;
+  const exact = !!e.exact || !rouleau;
+  const qte = exact ? `<label>Quantité reçue</label><div class="qte-ligne"><input id="f-qte" data-focus inputmode="decimal" placeholder="0"><span class="unite">${esc(a.unite)}</span></div>`
+    : `<label>Nombre de rouleaux (ou barres) reçus — ${nb(a.longueur_rouleau)} ${esc(a.unite)} chacun</label><div class="stepper"><button data-act="pas" data-d="-1">−</button><div class="qte-ligne" style="flex:1"><input id="f-nb" data-focus inputmode="numeric" value="1" style="text-align:center"></div><button data-act="pas" data-d="1">+</button></div>`;
+  return `<div class="form">${qte}
+    ${rouleau ? `<button class="lien" data-act="basculerExact">${exact ? "Saisir en nombre de rouleaux" : "Saisir une quantité exacte (rouleau incomplet)"}</button>` : ""}
+    <div id="calcul"></div>
+    <label>N° de réception Odoo (WH/IN)</label><input id="f-whin" value="${esc(S.memo.wh_in)}" placeholder="WH/IN/00000" autocapitalize="characters">
+    <label>Commentaire (facultatif)</label><input id="f-com">
+    <div class="actions"><button class="btn" data-act="ajouterPanier">Ajouter au panier</button><button class="btn principal" data-act="validerDirect">Valider</button></div></div>`;
+}
+function formInv(a, st) {
+  return `<div class="form"><label>Quantité comptée</label><div class="qte-ligne"><input id="f-qte" data-focus inputmode="decimal" placeholder="0"><span class="unite">${esc(a.unite)}</span></div>
+    <div id="calcul"></div>
+    <label>Commentaire (facultatif)</label><input id="f-com">
+    <div class="actions"><button class="btn principal" data-act="validerInventaire">Enregistrer le comptage</button></div></div>`;
+}
+
+/* lecture du formulaire article -> ligne */
+function lireForm() {
+  const e = S.ecran, a = article(e.code); if (!a) return null;
+  const st = stockEffectif()[a.code];
+  const v = id => { const el = $("#" + id); return el ? el.value.trim() : ""; };
+  if (e.mode === "consommer") {
+    let q;
+    if (e.reste) { const av = lireNb(v("f-avant")), re = lireNb(v("f-reste")); q = av - re; if (isNaN(av) || isNaN(re)) q = NaN; }
+    else q = lireNb(v("f-qte"));
+    return { a, st, ligne: { code: a.code, quantite: arr(q), nature: e.nature || S.memo.nature, commande: v("f-cde"), commentaire: v("f-com") }, apres: arr(st - q) };
+  }
+  if (e.mode === "reception") {
+    const rouleau = a.type === "rouleau" && a.longueur_rouleau;
+    let q, n = null;
+    if (rouleau && !e.exact) { n = parseInt(v("f-nb"), 10); q = n * a.longueur_rouleau; }
+    else q = lireNb(v("f-qte"));
+    return { a, st, ligne: { code: a.code, quantite: arr(q), nature: "reception", nb_rouleaux: n, wh_in: v("f-whin"), commentaire: v("f-com") }, apres: arr(st + q) };
+  }
+  if (e.mode === "inventaire") { const q = lireNb(v("f-qte")); return { a, st, ligne: { code: a.code, quantite: arr(q), commentaire: v("f-com") }, apres: q }; }
+  return null;
+}
+function majCalcul() {
+  const z = $("#calcul"); if (!z) return;
+  const r = lireForm(); if (!r) { z.innerHTML = ""; return; }
+  const q = r.ligne.quantite, u = esc(r.a.unite);
+  if (isNaN(q) || q === 0 && S.ecran.mode !== "inventaire") { z.innerHTML = ""; return; }
+  let h = "";
+  if (S.ecran.mode === "consommer") h = `<div class="calcul">${S.ecran.reste ? `Consommation calculée : <b>${nb(q)} ${u}</b><br>` : ""}Stock après saisie : <b>${nb(r.apres)} ${u}</b>${m2(r.a, r.apres) ? ` (${m2(r.a, r.apres)})` : ""}</div>` + (q < 0 ? `<div class="avert">La quantité calculée est négative : vérifiez les longueurs.</div>` : r.apres < 0 ? `<div class="avert">Le stock passera en négatif (${nb(r.apres)} ${u}) : le stock enregistré est sans doute inexact. Vous pourrez valider quand même.</div>` : "");
+  if (S.ecran.mode === "reception") h = `<div class="calcul">${r.ligne.nb_rouleaux ? `${r.ligne.nb_rouleaux} × ${nb(r.a.longueur_rouleau)} = <b>${nb(q)} ${u}</b><br>` : ""}Stock après réception : <b>${nb(r.apres)} ${u}</b>${m2(r.a, r.apres) ? ` (${m2(r.a, r.apres)})` : ""}</div>`;
+  if (S.ecran.mode === "inventaire") h = `<div class="calcul">${m2(r.a, q) ? `Quantité comptée : <b>${m2(r.a, q)}</b><br>` : ""}Écart avec le stock enregistré : <b>${q - r.st >= 0 ? "+" : ""}${nb(arr(q - r.st))} ${u}</b></div>`;
+  z.innerHTML = h;
+}
+async function controlerLigne(r) {
+  const q = r.ligne.quantite;
+  if (isNaN(q) || q <= 0 || (r.ligne.nb_rouleaux != null && (!Number.isInteger(r.ligne.nb_rouleaux) || r.ligne.nb_rouleaux <= 0))) { toast("Saisissez une quantité supérieure à zéro"); return false; }
+  if (S.ecran.mode === "consommer" && r.apres < 0) return confirmer("Stock négatif", `Après cette saisie, le stock de <b>${esc(r.a.code)}</b> sera de <b>${nb(r.apres)} ${esc(r.a.unite)}</b>. Valider quand même ?`, "Valider quand même");
+  return true;
+}
+function memoriser(l) { if (l.commande !== undefined) S.memo.commande = l.commande; if (l.wh_in !== undefined) S.memo.wh_in = l.wh_in; }
+function ligneVersMouvements(lignes) {
+  const sorties = lignes.filter(l => l.nature !== "reception").map(l => { const x = { code: l.code, quantite: l.quantite, nature: l.nature }; if (l.commande) x.commande = l.commande; if (l.commentaire) x.commentaire = l.commentaire; return x; });
+  const parWh = {};
+  lignes.filter(l => l.nature === "reception").forEach(l => { (parWh[l.wh_in || ""] = parWh[l.wh_in || ""] || []).push(l); });
+  const ms = [];
+  if (sorties.length) ms.push({ type: "sortie", lignes: sorties });
+  for (const wh in parWh) ms.push(Object.assign({ type: "reception", lignes: parWh[wh].map(l => { const x = { code: l.code, quantite: l.quantite }; if (l.nb_rouleaux) x.nb_rouleaux = l.nb_rouleaux; if (l.commentaire) x.commentaire = l.commentaire; return x; }) }, wh ? { wh_in: wh } : {}));
+  return ms;
+}
+
+/* ---------- scanner (caméra) */
+let lecteur = null;
+function chargerLib() {
+  if (window.Html5Qrcode) return Promise.resolve();
+  return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"; s.onload = ok; s.onerror = () => ko(new Error("Bibliothèque de scan non chargée (réseau ?)")); document.head.appendChild(s); });
+}
+async function ouvrirScan() {
+  const v = document.createElement("div"); v.className = "scan-voile";
+  v.innerHTML = `<div id="lecteur"></div><div class="aide" id="scan-msg" style="color:#fff;text-align:center;margin:8px">Visez le code-barres…</div>
+    <div class="scan-bas"><input id="scan-manuel" placeholder="ou tapez le code" inputmode="numeric"><button class="btn sombre petit" data-act="scanManuel">OK</button><button class="btn petit" data-act="fermerScan">Fermer</button></div>`;
+  document.body.appendChild(v);
+  try { history.pushState({ scan: 1 }, ""); } catch (e) {}
+  try {
+    await chargerLib();
+    const F = Html5QrcodeSupportedFormats;
+    lecteur = new Html5Qrcode("lecteur", { formatsToSupport: [F.EAN_13, F.EAN_8, F.CODE_128, F.CODE_39, F.UPC_A, F.UPC_E, F.QR_CODE, F.DATA_MATRIX], experimentalFeatures: { useBarCodeDetectorIfSupported: true }, verbose: false });
+    const larg = Math.min(window.innerWidth - 40, 340);
+    await lecteur.start({ facingMode: "environment" }, { fps: 12, qrbox: { width: larg, height: Math.round(larg * 0.45) } }, txt => { if (navigator.vibrate) navigator.vibrate(80); fermerScan(); traiterCode(txt); }, () => {});
+  } catch (e) {
+    const m = $("#scan-msg"); if (m) m.textContent = (String(e).includes("NotAllowed") ? "Accès à la caméra refusé : autorisez-le dans le navigateur." : String(e.message || e)) + " Vous pouvez taper le code ci-dessous.";
+  }
+}
+function fermerScan() {
+  const v = $(".scan-voile");
+  if (lecteur) { const l = lecteur; lecteur = null; l.stop().catch(() => {}).finally(() => { try { l.clear(); } catch (e) {} }); }
+  if (v) v.remove();
+}
+function traiterCode(cb) {
+  cb = String(cb).trim(); if (!cb) return;
+  const e = S.ecran;
+  const a = trouverParCodeBarres(cb);
+  const mode = e.nom === "recherche" || e.nom === "stock" ? e.mode : e.nom === "article" ? e.mode : peutSaisir() ? "consommer" : "stock";
+  if (a) { aller("article", { code: a.code, mode: mode === "associer" ? "consommer" : mode }); return; }
+  aller("inconnu", { cb, mode });
+}
+
+/* ---------- actions */
+const ACTIONS = {
+  retour: () => retour(),
+  accueil,
+  reglages: () => aller("reglages"),
+  async actualiser() { await chargerDonnees(); await envoyerAttente(); rendre(); if (!S.erreurChargement) toast("Données à jour"); },
+  modeDemo() { S.cfg = { mode: "demo" }; LS.set("config", S.cfg); S.utilisateur = ""; chargerDonnees().then(() => aller("utilisateur", {}, true)); },
+  async enregistrerConfig() {
+    const c = { mode: "github", owner: $("#c-owner").value.trim(), repo: $("#c-repo").value.trim(), branch: $("#c-branch").value.trim() || "main", token: $("#c-token").value.trim() };
+    if (!c.owner || !c.repo || !c.token) { toast("Renseignez le propriétaire, le dépôt et le jeton"); return; }
+    S.cfg = c; LS.set("config", c); S.data = null;
+    await chargerDonnees();
+    if (!S.data) { S.ecran = { nom: "config" }; rendre(); return; }
+    S.pile = []; aller("utilisateur", {}, true);
+  },
+  modifierConnexion() { aller("config"); },
+  async testerConnexion() {
+    try { const r = await fetch(`${API}/repos/${encodeURIComponent(S.cfg.owner)}/${encodeURIComponent(S.cfg.repo)}`, { headers: entetes({ Accept: "application/vnd.github+json" }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.message || r.status);
+      toast(`Connexion OK : ${j.full_name}${j.private ? " (privé)" : ""}${j.permissions && j.permissions.push ? " — écriture autorisée" : ""}`, 4000);
+    } catch (e) { toast("Échec : " + e.message, 4000); }
+  },
+  renvoyer: async () => { const n = await envoyerAttente(); toast(n ? n + " saisie(s) envoyée(s)" : "Envoi impossible pour l'instant"); rendre(); },
+  async resetDemo() { if (await confirmer("Réinitialiser la démo", "Toutes les saisies de démonstration de cet appareil seront effacées.", "Réinitialiser", true)) { LS.del("locaux_demo"); S.panier = []; LS.set("panier", []); accueil(); } },
+  changerUtilisateur: () => aller("utilisateur"),
+  choisirUtilisateur(d) { S.utilisateur = d.nom; LS.set("utilisateur", d.nom); S.panier = []; LS.set("panier", []); accueil(); toast("Bonjour " + d.nom); },
+  mode(d) { S.memo.nature = "consommation"; if (d.remplacer) S.pile = [{ nom: "accueil" }]; aller("recherche", { mode: d.mode, q: "" }, !!d.remplacer); },
+  voirStock: () => aller("stock", { mode: "stock", q: "" }),
+  voirHistorique: () => aller("historique", { f: { qui: "tous", type: "", txt: "" } }),
+  voirPanier: () => aller("panier"),
+  scanner: () => ouvrirScan(),
+  fermerScan: () => { fermerScan(); },
+  scanManuel() { const v = $("#scan-manuel").value; fermerScan(); traiterCode(v); },
+  ouvrir(d) {
+    const e = S.ecran;
+    if (e.mode === "associer") return associerA(d.code, e.cb, e.retourMode);
+    aller("article", { code: d.code, mode: e.mode === "stock" ? "stock" : e.mode });
+  },
+  filtreSeuil() { S.ecran.seuil = !S.ecran.seuil; rendre(); },
+  changerMode(d) { S.ecran.mode = d.mode; S.ecran.reste = false; S.ecran.exact = false; rendre(); },
+  nature(d) { S.memo.nature = d.v; S.ecran.nature = d.v; rendreEnGardant(["f-qte", "f-avant", "f-reste", "f-cde", "f-com"]); majCalcul(); },
+  basculerReste() { S.ecran.reste = !S.ecran.reste; rendreEnGardant(); },
+  basculerExact() { S.ecran.exact = !S.ecran.exact; rendreEnGardant(); },
+  pas(d) { const el = $("#f-nb"); const n = Math.max(1, (parseInt(el.value, 10) || 0) + Number(d.d)); el.value = n; majCalcul(); },
+  async ajouterPanier() {
+    const r = lireForm(); if (!r || !(await controlerLigne(r))) return;
+    memoriser(r.ligne); S.panier.push(r.ligne); LS.set("panier", S.panier);
+    toast("Ajouté au panier");
+    const p = S.pile[S.pile.length - 1];
+    if (p && p.nom === "recherche") { S.pile.pop(); p.q = ""; S.ecran = p; rendre(); window.scrollTo(0, 0); } else aller("recherche", { mode: S.ecran.mode, q: "" }, true);
+  },
+  async validerDirect() {
+    const r = lireForm(); if (!r || !(await controlerLigne(r))) return;
+    memoriser(r.ligne);
+    const ms = ligneVersMouvements([r.ligne]);
+    const ids = []; for (const m of ms) ids.push((await enregistrer(m)).id);
+    aller("fait", { ids, mode: S.ecran.mode }, true);
+  },
+  async validerInventaire() {
+    const r = lireForm(); if (!r) return;
+    if (isNaN(r.ligne.quantite) || r.ligne.quantite < 0) { toast("Saisissez la quantité comptée"); return; }
+    if (!(await confirmer("Enregistrer le comptage", `Le stock de <b>${esc(r.a.code)}</b> sera fixé à <b>${nb(r.ligne.quantite)} ${esc(r.a.unite)}</b> (écart ${nb(arr(r.ligne.quantite - r.st))}).`))) return;
+    const m = await enregistrer({ type: "inventaire", lignes: [r.ligne.commentaire ? r.ligne : { code: r.ligne.code, quantite: r.ligne.quantite }] });
+    aller("fait", { ids: [m.id], mode: "inventaire", titre: "Comptage enregistré" }, true);
+  },
+  retirerPanier(d) { S.panier.splice(Number(d.i), 1); LS.set("panier", S.panier); rendre(); },
+  async viderPanier() { if (await confirmer("Vider le panier", "Les lignes non validées seront perdues.", "Vider", true)) { S.panier = []; LS.set("panier", []); rendre(); } },
+  async validerPanier() {
+    const st = stockEffectif(), neg = [];
+    const tot = {}; S.panier.forEach(l => tot[l.code] = (tot[l.code] || 0) + (l.nature === "reception" ? l.quantite : -l.quantite));
+    for (const c in tot) if (st[c] + tot[c] < 0) neg.push(`${c} : ${nb(arr(st[c] + tot[c]))}`);
+    if (neg.length && !(await confirmer("Stock négatif", "Après validation, ces stocks seront négatifs :<br><b>" + neg.map(esc).join("<br>") + "</b><br>Valider quand même ?", "Valider quand même"))) return;
+    const ms = ligneVersMouvements(S.panier);
+    const ids = []; for (const m of ms) ids.push((await enregistrer(m)).id);
+    S.panier = []; LS.set("panier", []);
+    S.pile = [{ nom: "accueil" }]; aller("fait", { ids }, true);
+  },
+  async annuler(d) {
+    const m = tousMouvements().find(x => x.id === d.id); if (!m) return;
+    if (!(await confirmer("Annuler cette saisie ?", "Un mouvement inverse sera enregistré à votre nom. La saisie d'origine reste visible dans l'historique.", "Annuler la saisie", true))) return;
+    await enregistrer({ type: "annulation", annule: m.id });
+    toast("Saisie annulée"); rendre();
+  },
+  filtreHisto(d) { S.ecran.f[d.k] = d.v; rendre(); },
+  demande(d) { aller("demande", { des: d.des || "", cb: d.cb || "" }); },
+  async envoyerDemande() {
+    const des = $("#d-des").value.trim(); if (!des) { toast("La désignation est obligatoire"); return; }
+    const m = await enregistrer({ type: "demande_article", demande: { designation: des, fournisseur: $("#d-four").value.trim(), code_fournisseur: $("#d-ref").value.trim(), code_barres: $("#d-cb").value.trim(), commentaire: $("#d-com").value.trim() } });
+    aller("fait", { ids: [m.id], titre: "Demande envoyée" }, true);
+  },
+  associer(d) { aller("recherche", { mode: "associer", cb: d.cb, retourMode: S.ecran.mode || "consommer", q: "" }); }
+};
+async function associerA(code, cb, retourMode) {
+  const a = article(code);
+  if (!(await confirmer("Associer le code-barres", `Associer <b>${esc(cb)}</b> à <b>${esc(a.code)}</b> — ${esc(a.designation)} ?<br><span class="aide">L'administrateur sera prévenu pour le reporter dans Odoo.</span>`, "Associer"))) return;
+  await enregistrer({ type: "association_code_barre", code_barres: cb, code });
+  toast("Code-barres associé");
+  S.pile = S.pile.filter(x => x.nom !== "inconnu" && !(x.nom === "recherche" && x.mode === "associer"));
+  aller("article", { code, mode: ["consommer", "reception", "inventaire", "stock"].includes(retourMode) ? retourMode : "consommer" }, true);
+}
+
+/* ---------- événements */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const f = ACTIONS[el.dataset.act]; if (f) { e.preventDefault(); f(el.dataset, el); }
+});
+let tempo;
+document.addEventListener("input", e => {
+  const id = e.target.id;
+  if (id === "q") { clearTimeout(tempo); tempo = setTimeout(() => { S.ecran.q = e.target.value; const em = S.ecran;
+    const z = $("#resultats"); if (!z || !$("#q")) return; const tmp = document.createElement("div"); tmp.innerHTML = ECRANS.recherche(em); z.innerHTML = tmp.querySelector("#resultats").innerHTML; }, 120); }
+  else if (id === "h-txt") { clearTimeout(tempo); tempo = setTimeout(() => { S.ecran.f.txt = e.target.value; const pos = e.target.selectionStart; rendre(); const el = $("#h-txt"); el.focus(); el.setSelectionRange(pos, pos); }, 250); }
+  else if (S.ecran && S.ecran.nom === "article") majCalcul();
+});
+document.addEventListener("change", e => { if (e.target.id === "h-type") { S.ecran.f.type = e.target.value; rendre(); } });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "q") { clearTimeout(tempo); S.ecran.q = e.target.value; const v = e.target.value.trim(); const r = S.ecran.mode !== "stock" ? rechercher(v) : [];
+    if (/^\d{6,}$/.test(v) && !r.length) { traiterCode(v); return; }  // douchette ou saisie d'un code-barres
+    if (r.length > 1 && r[0].code.toLowerCase() === v.toLowerCase()) { ACTIONS.ouvrir({ code: r[0].code }); return; }
+    if (r.length === 1) ACTIONS.ouvrir({ code: r[0].code }); }
+  else if (e.target.id === "scan-manuel") ACTIONS.scanManuel();
+  else if (S.ecran && S.ecran.nom === "article" && e.target.tagName === "INPUT") { const b = $('[data-act="validerDirect"],[data-act="validerInventaire"]'); if (b) b.click(); }
+});
+window.addEventListener("online", () => envoyerAttente());
+setInterval(() => { if (locaux().some(x => x.statut !== "envoye")) envoyerAttente(); }, 60000);
+document.addEventListener("visibilitychange", async () => { if (document.visibilityState === "visible" && S.cfg && Date.now() - S.charge_le > 120000) { await chargerDonnees(true); if (["accueil", "stock", "historique"].includes((S.ecran || {}).nom)) rendre(); } });
+
+/* ---------- démarrage */
+(async function () {
+  if (S.cfg) { await chargerDonnees(true); envoyerAttente(); }
+  S.ecran = { nom: "accueil" };
+  try { history.replaceState({ n: 0 }, ""); } catch (e) {}
+  rendre();
+  if ("serviceWorker" in navigator && location.protocol === "https:" && !location.hostname.endsWith("claudeusercontent.com")) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>

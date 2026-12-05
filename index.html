@@ -617,30 +617,35 @@ function categories() {
   // niveaux parents, proposés seulement s'ils regroupent au moins deux sous-catégories
   const enfants = {};
   feuilles.forEach(c => { const p = c.split(SEP); for (let i = 1; i < p.length; i++) { const par = p.slice(0, i).join(SEP); (enfants[par] = enfants[par] || new Set()).add(c); } });
-  Object.keys(enfants).forEach(par => { if (enfants[par].size >= 2) toutes.add(par); });
+  Object.keys(enfants).forEach(par => { if (enfants[par].size >= 2 && !estRacine(par)) toutes.add(par); });
   return [...toutes].sort((x, y) => x.localeCompare(y));
 }
+let _racine = { cle: null, n: 0 };
 function racineCommune() {
-  const cs = [...new Set(articles().filter(a => a.categorie).map(a => a.categorie.split(SEP)))].map(x => x);
-  if (!cs.length) return 0;
+  // segments communs à toutes les catégories des articles actifs (ex. « Biens »), masqués à l'affichage
+  if (_racine.cle === S.data) return _racine.n;
+  const cs = [...new Set(articles().filter(a => a.actif !== false && a.categorie).map(a => a.categorie))].map(c => c.split(SEP));
   let n = 0;
-  while (cs.every(p => p.length > n + 1 && p[n] === cs[0][n])) n++;
+  while (cs.length && cs.every(p => p.length > n && p[n] === cs[0][n]) && cs.some(p => p.length > n + 1)) n++;
+  _racine = { cle: S.data, n };
   return n;
 }
-function libCat(c) { if (!c) return "Sans catégorie"; const n = racineCommune(); return c.split(SEP).slice(n).join(SEP) || c; }
+const estRacine = c => c.split(SEP).length <= racineCommune();
+function libCat(c) { if (!c) return "Sans catégorie"; const n = racineCommune(); const l = c.split(SEP).slice(n).join(SEP); return l || c + " (général)"; }
+const correspond = (c, x) => c === x || (!estRacine(x) && c.startsWith(x + SEP));
 function dansCategories(a) {
   const sel = S.cats; if (!sel.length) return true;
   const c = a.categorie || "";
-  return sel.some(x => x === "__sans__" ? !c : (c === x || c.startsWith(x + SEP)));
+  return sel.some(x => x === "__sans__" ? !c : correspond(c, x));
 }
 function panneauCategories(cats) {
   const actifs = articles().filter(a => a.actif !== false);
-  const compte = c => actifs.filter(a => a.categorie && (a.categorie === c || a.categorie.startsWith(c + SEP))).length;
+  const compte = c => actifs.filter(a => a.categorie && correspond(a.categorie, c)).length;
   const nSans = actifs.filter(a => !a.categorie).length;
   const puce = (val, lib, n, ind) => `<button data-act="choisirCat" data-v="${esc(val)}" class="${S.cats.includes(val) ? "actif" : ""}" style="${ind ? "margin-left:" + ind * 14 + "px" : ""}">${esc(lib)} <span style="opacity:.6">${n}</span></button>`;
   return `<div class="fiche" style="padding:10px 12px"><div class="filtres" style="margin:0">
     <button data-act="choisirCat" data-v="" class="${!S.cats.length ? "actif" : ""}">Toutes <span style="opacity:.6">${actifs.length}</span></button>
-    ${cats.map(c => { const p = c.split(SEP), par = p.slice(0, -1).join(SEP); return cats.includes(par) ? puce(c, "↳ " + p[p.length - 1], compte(c), 0) : puce(c, libCat(c), compte(c), 0); }).join("")}
+    ${cats.map(c => { const p = c.split(SEP), par = p.slice(0, -1).join(SEP); return cats.includes(par) && !estRacine(par) ? puce(c, "↳ " + p[p.length - 1], compte(c), 0) : puce(c, libCat(c), compte(c), 0); }).join("")}
     ${nSans ? puce("__sans__", "Sans catégorie", nSans, 0) : ""}
   </div><div class="aide" style="margin:8px 0 0">Plusieurs choix possibles. Choix mémorisé sur cet appareil.</div></div>`;
 }

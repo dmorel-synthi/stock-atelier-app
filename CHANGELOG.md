@@ -5,6 +5,7 @@
 - Liste du stock regroupée par catégorie, avec nombre d'articles et m² par groupe.
 - Bandeau de synthèse de la sélection : articles, m² disponibles, sous le seuil, en négatif, à compter.
 - Fiche article : affichage de la catégorie.
+- Le niveau commun à toutes les catégories (ex. « Biens » dans Odoo) est masqué : « Biens / HA - PVC » s'affiche « HA - PVC ».
 
 ## v1.3.0 — 5 décembre 2026
 - Repère « à compter » sur les articles jamais comptés (ni inventaire, ni stock initial dans le référentiel).

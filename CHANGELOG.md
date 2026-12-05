@@ -1,5 +1,11 @@
 # Historique des versions — application Stock atelier
 
+## v1.6.0 — 5 décembre 2026
+- Seuil mini et stock de confort affichés sur toutes les fiches et listes d'articles.
+- Code couleur du stock : rouge (au niveau ou sous le seuil mini, ou négatif), orange (entre mini et confort), vert (confort atteint).
+- Fiche article : jauge avec repères mini / confort et quantité manquante pour atteindre le confort.
+- Saisie et réception : niveau du stock après l'opération ; liste du stock : nombre d'articles par couleur.
+
 ## v1.5.0 — 5 décembre 2026
 - Plusieurs fournisseurs par article : recherche par la référence de n'importe quel fournisseur, liste des fournisseurs sur la fiche, repère « +n fourn. » dans les listes.
 - Réception : choix obligatoire du fournisseur quand l'article en a plusieurs ; le fournisseur est enregistré sur la ligne et affiché dans l'historique et le panier.

@@ -1,5 +1,8 @@
 # Historique des versions — application Stock atelier
 
+## v1.4.1 — 5 décembre 2026
+- Connexion : message d'erreur précis au lieu de « data.json introuvable » (dépôt mal orthographié ou jeton sans accès, branche inexistante, dépôt de l'application saisi à la place du dépôt des données, calcul jamais lancé), affiché sur l'écran de mise en service.
+
 ## v1.4.0 — 5 décembre 2026
 - Vue du stock par catégorie : bouton « Catégories », choix d'une ou plusieurs catégories (niveaux parents inclus), mémorisé sur l'appareil.
 - Liste du stock regroupée par catégorie, avec nombre d'articles et m² par groupe.

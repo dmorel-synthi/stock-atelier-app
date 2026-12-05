@@ -1,5 +1,11 @@
 # Historique des versions — application Stock atelier
 
+## v1.4.0 — 5 décembre 2026
+- Vue du stock par catégorie : bouton « Catégories », choix d'une ou plusieurs catégories (niveaux parents inclus), mémorisé sur l'appareil.
+- Liste du stock regroupée par catégorie, avec nombre d'articles et m² par groupe.
+- Bandeau de synthèse de la sélection : articles, m² disponibles, sous le seuil, en négatif, à compter.
+- Fiche article : affichage de la catégorie.
+
 ## v1.3.0 — 5 décembre 2026
 - Repère « à compter » sur les articles jamais comptés (ni inventaire, ni stock initial dans le référentiel).
 - Filtre « À compter » dans la liste du stock : les articles déjà utilisés sont en tête.

@@ -1,5 +1,9 @@
 # Historique des versions — application Stock atelier
 
+## v1.5.0 — 5 décembre 2026
+- Plusieurs fournisseurs par article : recherche par la référence de n'importe quel fournisseur, liste des fournisseurs sur la fiche, repère « +n fourn. » dans les listes.
+- Réception : choix obligatoire du fournisseur quand l'article en a plusieurs ; le fournisseur est enregistré sur la ligne et affiché dans l'historique et le panier.
+
 ## v1.4.1 — 5 décembre 2026
 - Connexion : message d'erreur précis au lieu de « data.json introuvable » (dépôt mal orthographié ou jeton sans accès, branche inexistante, dépôt de l'application saisi à la place du dépôt des données, calcul jamais lancé), affiché sur l'écran de mise en service.
 

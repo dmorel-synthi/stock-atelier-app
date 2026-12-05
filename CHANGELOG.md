@@ -1,5 +1,11 @@
 # Historique des versions — application Stock atelier
 
+## v1.3.0 — 5 décembre 2026
+- Repère « à compter » sur les articles jamais comptés (ni inventaire, ni stock initial dans le référentiel).
+- Filtre « À compter » dans la liste du stock : les articles déjà utilisés sont en tête.
+- Fiche article : « Stock jamais vérifié » et bouton « Compter maintenant » (admin), ou date du dernier comptage.
+- Accueil (admin) : nombre d'articles utilisés à compter ; le bouton Inventaire ouvre directement cette liste.
+
 ## v1.2.0 — 3 décembre 2026
 - Surface disponible en m² : fiche article, liste du stock (avec total), saisie et inventaire.
 

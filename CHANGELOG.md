@@ -1,5 +1,10 @@
 # Historique des versions — application Stock atelier
 
+## v1.8.0 — 7 décembre 2026
+- Inventaire : affichage de l'inventaire précédent (quantité, date, auteur, écart alors constaté) et de la variation depuis ce comptage ; la fiche indique la quantité du dernier comptage.
+- Bouton « Demander un achat » sur la fiche (consultation du stock et consommation) : quantité suggérée pour revenir au confort (en rouleaux pour les matières en rouleau), Normal / Urgent, fournisseur souhaité, commande client, commentaire ; alerte si une demande récente existe déjà pour l'article.
+- Historique : demandes d'achat visibles et filtrables.
+
 ## v1.6.0 — 5 décembre 2026
 - Seuil mini et stock de confort affichés sur toutes les fiches et listes d'articles.
 - Code couleur du stock : rouge (sous seuil mini + 20 %, ou négatif), orange (de mini + 20 % à 50 % du confort), vert (à partir de 50 % du confort) ; bornes affichées sur la fiche.

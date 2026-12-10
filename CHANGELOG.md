@@ -1,5 +1,9 @@
 # Historique des versions — application Stock atelier
 
+## v1.10.0 — 10 décembre 2026
+- Réceptions Odoo : présentation « Par commande (A…) » (par défaut, choix mémorisé) ou « Par WH/IN ». Une commande avec plusieurs WH/IN en attente ouvre la liste de ses réceptions ; la recherche accepte le n° de commande, le WH/IN ou le fournisseur.
+- Écran de réception : n° de commande en titre quand on vient de la vue par commande.
+
 ## v1.9.0 — 10 décembre 2026
 - Réceptionner : liste des réceptions Odoo WH/IN « Prêt » et « Partiel » (mise à jour chaque nuit), filtrable par n° WH/IN, fournisseur ou commande, en complément de la recherche d'article.
 - Écran de réception d'un WH/IN : tous ses articles, quantités pré-remplies avec le reste à recevoir (converties dans l'unité du stock ; rouleaux en nombre), lignes à décocher si non livrées, validation en une fois avec WH/IN et fournisseur renseignés automatiquement.

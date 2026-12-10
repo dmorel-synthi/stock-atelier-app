@@ -1,5 +1,10 @@
 # Historique des versions — application Stock atelier
 
+## v1.9.0 — 10 décembre 2026
+- Réceptionner : liste des réceptions Odoo WH/IN « Prêt » et « Partiel » (mise à jour chaque nuit), filtrable par n° WH/IN, fournisseur ou commande, en complément de la recherche d'article.
+- Écran de réception d'un WH/IN : tous ses articles, quantités pré-remplies avec le reste à recevoir (converties dans l'unité du stock ; rouleaux en nombre), lignes à décocher si non livrées, validation en une fois avec WH/IN et fournisseur renseignés automatiquement.
+- Lignes signalées : article absent du référentiel, conversion impossible (longueur ou laize manquante), déjà reçu ; WH/IN entièrement reçus masqués.
+
 ## v1.8.0 — 7 décembre 2026
 - Inventaire : affichage de l'inventaire précédent (quantité, date, auteur, écart alors constaté) et de la variation depuis ce comptage ; la fiche indique la quantité du dernier comptage.
 - Bouton « Demander un achat » sur la fiche (consultation du stock et consommation) : quantité suggérée pour revenir au confort (en rouleaux pour les matières en rouleau), Normal / Urgent, fournisseur souhaité, commande client, commentaire ; alerte si une demande récente existe déjà pour l'article.

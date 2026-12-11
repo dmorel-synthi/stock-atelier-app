@@ -1,5 +1,8 @@
 # Historique des versions — application Stock atelier
 
+## v1.10.1 — 11 décembre 2026
+- Admin : bandeau « Les emails ne partent pas » (accueil et réglages) avec le message d'erreur du serveur d'envoi et la marche à suivre.
+
 ## v1.10.0 — 10 décembre 2026
 - Réceptions Odoo : présentation « Par commande (A…) » (par défaut, choix mémorisé) ou « Par WH/IN ». Une commande avec plusieurs WH/IN en attente ouvre la liste de ses réceptions ; la recherche accepte le n° de commande, le WH/IN ou le fournisseur.
 - Écran de réception : n° de commande en titre quand on vient de la vue par commande.

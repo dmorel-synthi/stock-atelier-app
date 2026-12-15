@@ -1,5 +1,12 @@
 # Historique des versions — application Stock atelier
 
+## v1.11.0 — 15 décembre 2026
+
+- Écran **Réceptionner** : les réceptions déjà **validées dans Odoo** sont proposées (badge « Validée Odoo »)
+  tant qu'elles n'ont pas été saisies dans l'application, quantités pré-remplies avec ce qui a été reçu dans Odoo.
+- La **recherche** retrouve aussi les réceptions déjà saisies dans l'application (grisées, « déjà reçue le … par … ») ;
+  elles s'ouvrent avec un avertissement de double comptage.
+
 ## v1.10.1 — 11 décembre 2026
 - Admin : bandeau « Les emails ne partent pas » (accueil et réglages) avec le message d'erreur du serveur d'envoi et la marche à suivre.
 

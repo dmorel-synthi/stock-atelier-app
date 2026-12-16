@@ -1,5 +1,9 @@
 # Historique des versions — application Stock atelier
 
+## v1.12.0 — 16 décembre 2026
+
+- Rôle **saisie + inventaire** : accès à l'écran Inventaire (comptages, articles à compter) sans les droits administrateur.
+
 ## v1.11.0 — 15 décembre 2026
 
 - Écran **Réceptionner** : les réceptions déjà **validées dans Odoo** sont proposées (badge « Validée Odoo »)
